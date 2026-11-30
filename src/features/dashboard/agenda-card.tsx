@@ -13,16 +13,26 @@ type AgendaItem =
  * Agenda cronológica del día: mezcla eventos y tareas, diferenciándolos visualmente.
  * Los eventos sin hora (día completo) van primero con la etiqueta "Todo el día".
  */
-export function AgendaCard({ events, tasks }: { events: CalendarEvent[]; tasks: Task[] }) {
+export function AgendaCard({
+  events,
+  tasks,
+  title = "Agenda de hoy",
+  empty = "Nada programado para hoy.",
+}: {
+  events: CalendarEvent[];
+  tasks: Task[];
+  title?: string;
+  empty?: string;
+}) {
   const items: AgendaItem[] = [
     ...events.map((e) => ({ type: "event" as const, time: e.startTime ?? "", event: e })),
     ...tasks.filter((t) => t.time).map((t) => ({ type: "task" as const, time: t.time!, task: t })),
   ].sort((a, b) => a.time.localeCompare(b.time));
 
   return (
-    <Panel title="Agenda de hoy">
+    <Panel title={title}>
       {items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Nada programado para hoy.</p>
+        <p className="text-sm text-muted-foreground">{empty}</p>
       ) : (
         <ul className="space-y-1">
           {items.map((item) => (

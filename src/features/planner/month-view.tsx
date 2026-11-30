@@ -1,4 +1,5 @@
-import { addMonths, formatDate, monthGridDays, WEEKDAYS_SHORT } from "@/lib/dates";
+import Link from "next/link";
+import { addMonths, formatDate, formatLongDate, monthGridDays, WEEKDAYS_SHORT } from "@/lib/dates";
 import { getToday } from "@/lib/today";
 import { cn } from "@/lib/utils";
 import { getSelectedCalendars } from "@/lib/google/calendar";
@@ -24,7 +25,11 @@ const eventColor = (e: CalendarEvent) => (e.source ? calendarStyles[e.source.col
 
 const PATH = "/planificador/mes";
 
-/** Vista Mes: cuadrícula de 6 semanas. En móvil muestra puntos; en escritorio, títulos. Navegable con ?fecha=. */
+/**
+ * Vista Mes: cuadrícula de 6 semanas. En móvil muestra puntos; en escritorio, títulos.
+ * Navegable con ?fecha=. Cada día es un enlace a la vista de ese día, donde se ve todo
+ * y se pueden añadir, completar o borrar tareas.
+ */
 export async function MonthView({ searchParams }: { searchParams: SearchParams }) {
   const today = await getToday();
   const base = await getBaseDate(searchParams, today);
@@ -58,7 +63,15 @@ export async function MonthView({ searchParams }: { searchParams: SearchParams }
             const isToday = day === today;
             const labels = [...dayEvents.map((e) => ({ id: e.id, title: e.title, color: eventColor(e) })), ...dayTasks.map((t) => ({ id: t.id, title: t.title, color: "bg-white/40" }))];
             return (
-              <div key={day} className={cn("min-h-16 border-b border-r border-white/5 p-1.5 md:min-h-24", !inMonth && "opacity-35")}>
+              <Link
+                key={day}
+                href={`/planificador/hoy?fecha=${day}`}
+                aria-label={`Abrir ${formatLongDate(day)}${labels.length ? ` (${labels.length} elementos)` : ""}`}
+                className={cn(
+                  "block min-h-16 border-b border-r border-white/5 p-1.5 transition-colors hover:bg-white/[0.04] focus-visible:bg-white/[0.06] focus-visible:outline-none md:min-h-24",
+                  !inMonth && "opacity-35",
+                )}
+              >
                 <span className={cn("grid size-6 place-items-center rounded-full text-xs", isToday && "bg-primary font-semibold text-primary-foreground")}>
                   {Number(day.slice(8))}
                 </span>
@@ -78,7 +91,7 @@ export async function MonthView({ searchParams }: { searchParams: SearchParams }
                   ))}
                   {labels.length > 2 && <li className="text-[11px] text-muted-foreground">+{labels.length - 2} más</li>}
                 </ul>
-              </div>
+              </Link>
             );
           })}
         </div>
@@ -93,6 +106,7 @@ export async function MonthView({ searchParams }: { searchParams: SearchParams }
         ))}
         <Legend color="bg-white/40" label="Tarea" />
       </div>
+      <p className="mt-2 text-xs text-muted-foreground">Pulsa un día para verlo completo y añadir tareas.</p>
       <EventsNote />
     </>
   );

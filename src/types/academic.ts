@@ -3,7 +3,9 @@ export type Subject = {
   name: string;
   code?: string;
   professor?: string;
-  progress: number; // 0-100
+  topics: string[]; // temas en orden; el total es el 100 %
+  classTopic: number; // tema por el que va la clase (0 = sin empezar)
+  myTopic: number; // tema por el que voy yo
   periodStart?: string;
   periodEnd?: string;
   active: boolean;
@@ -26,6 +28,7 @@ export type AcademicDate = {
   date: string;
   time?: string;
   done: boolean;
+  topics: number[]; // números de tema (1 = primero) que entran
 };
 
 export type ApplicationStatus = "pending" | "sent" | "interview" | "accepted" | "rejected";

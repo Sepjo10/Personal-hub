@@ -1,3 +1,5 @@
+import type { CalendarColor } from "@/lib/google/calendar-colors";
+
 /**
  * Tipos del planificador. Se comparten entre Inicio, Hoy, Semana y Mes:
  * una misma tarea se muestra en varias vistas sin duplicar datos.
@@ -29,6 +31,8 @@ export type CalendarEvent = {
   endTime?: string;
   location?: string;
   kind: EventKind;
+  /** Solo en eventos de Google: el calendario del que vienen (nombre y color de la leyenda). */
+  source?: { name: string; color: CalendarColor };
 };
 
 /** Objetivo diario: target es la meta, current lo que llevas hoy y step lo que suma cada pulsación de +. */

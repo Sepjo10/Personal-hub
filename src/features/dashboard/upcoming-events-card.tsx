@@ -1,5 +1,6 @@
 import { Panel } from "@/components/common/panel";
 import { relativeDayLabel } from "@/lib/dates";
+import { calendarStyles } from "@/lib/google/calendar-colors";
 import type { CalendarEvent, EventKind } from "@/types/planner";
 
 const kindLabel: Record<EventKind, { label: string; className: string }> = {
@@ -26,8 +27,11 @@ export function UpcomingEventsCard({ events, today }: { events: CalendarEvent[];
               {relativeDayLabel(event.date, today)}
             </span>
             <p className="min-w-0 flex-1 truncate text-sm">{event.title}</p>
-            <span className={`rounded-md px-2 py-0.5 text-[11px] ${kindLabel[event.kind].className}`}>
-              {kindLabel[event.kind].label}
+            {/* Los eventos de Google llevan el nombre y el color de su calendario */}
+            <span
+              className={`rounded-md px-2 py-0.5 text-[11px] ${event.source ? calendarStyles[event.source.color].chip : kindLabel[event.kind].className}`}
+            >
+              {event.source?.name ?? kindLabel[event.kind].label}
             </span>
           </li>
         ))}

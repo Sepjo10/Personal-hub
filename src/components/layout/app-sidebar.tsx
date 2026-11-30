@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useCurrentPath } from "./use-current-path";
 import { isActive, mainNav, settingsNav, type NavItem } from "@/lib/navigation";
 import { LogoutButton } from "./logout-button";
 
@@ -12,7 +12,7 @@ import { LogoutButton } from "./logout-button";
  * qué sección está activa y resaltarla.
  */
 export function AppSidebar() {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar/70 p-4 backdrop-blur-xl md:flex">

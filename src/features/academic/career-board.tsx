@@ -32,12 +32,23 @@ export function CareerBoard({ applications, today }: { applications: JobApplicat
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+        {/* "Todas" quita el filtro y vuelve a la vista general */}
+        <button
+          type="button"
+          onClick={() => setFilter(null)}
+          aria-pressed={filter === null}
+          className={cn("glass rounded-2xl p-4 text-left transition-colors", filter === null && "ring-1 ring-primary")}
+        >
+          <p className="text-2xl font-semibold tabular-nums">{applications.length}</p>
+          <p className="text-xs text-muted-foreground">Todas</p>
+        </button>
         {STATUSES.map((status) => (
           <button
             key={status}
             type="button"
             onClick={() => setFilter((f) => (f === status ? null : status))}
+            aria-pressed={filter === status}
             className={cn("glass rounded-2xl p-4 text-left transition-colors", filter === status && "ring-1 ring-primary")}
           >
             <p className="text-2xl font-semibold tabular-nums">{applications.filter((a) => a.status === status).length}</p>
@@ -48,8 +59,13 @@ export function CareerBoard({ applications, today }: { applications: JobApplicat
 
       <section className="glass rounded-2xl p-5">
         <div className="mb-4 flex items-center justify-between gap-2">
-          <h2 className="text-sm font-medium text-muted-foreground">
+          <h2 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
             Candidaturas{filter && ` · ${statusStyles[filter].label}`}
+            {filter && (
+              <button type="button" onClick={() => setFilter(null)} className="text-xs text-primary hover:underline">
+                Ver todas
+              </button>
+            )}
           </h2>
           <Button size="sm" onClick={() => setEditing({ mode: "new" })}>
             <Plus />

@@ -1,6 +1,7 @@
 import { CircleCheck, Circle, MapPin } from "lucide-react";
 import { Panel } from "@/components/common/panel";
 import { cn } from "@/lib/utils";
+import { calendarStyles } from "@/lib/google/calendar-colors";
 import type { CalendarEvent, Task } from "@/types/planner";
 
 // Un elemento de la agenda puede ser un evento o una tarea con hora.
@@ -39,11 +40,12 @@ export function AgendaCard({ events, tasks }: { events: CalendarEvent[]; tasks: 
 }
 
 function EventRow({ event }: { event: CalendarEvent }) {
+  const style = event.source ? calendarStyles[event.source.color] : null;
   return (
-    <div className={cn("min-w-0 flex-1 border-l-2 pl-3", event.kind === "google" ? "border-emerald-400" : "border-primary")}>
+    <div className={cn("min-w-0 flex-1 border-l-2 pl-3", style ? style.border : "border-primary")}>
       <p className="flex items-center gap-2 font-medium">
         <span className="truncate">{event.title}</span>
-        {event.kind === "google" && <span className="text-xs font-normal text-emerald-300">Google</span>}
+        {event.source && <span className={cn("text-xs font-normal", style?.text)}>{event.source.name}</span>}
       </p>
       <p className="flex items-center gap-1 text-xs text-muted-foreground">
         {event.endTime && <span>hasta las {event.endTime}</span>}

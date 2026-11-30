@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useCurrentPath } from "./use-current-path";
 import type { NavTab } from "@/lib/navigation";
 
 /** Pestañas para secciones con subvistas (p. ej. Hoy / Semana / Mes). */
 export function SectionTabs({ tabs }: { tabs: NavTab[] }) {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
 
   return (
     <div className="glass mb-6 inline-flex rounded-xl p-1">

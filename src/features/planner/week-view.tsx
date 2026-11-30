@@ -1,6 +1,7 @@
 import { addDays, formatDate, startOfWeek, WEEKDAYS_SHORT } from "@/lib/dates";
 import { getToday } from "@/lib/today";
 import { cn } from "@/lib/utils";
+import { calendarStyles } from "@/lib/google/calendar-colors";
 import { AddTaskButton } from "./add-task-button";
 import { getTasksInRange } from "./data";
 import { getCalendarEvents } from "./events";
@@ -48,7 +49,7 @@ export async function WeekView({ searchParams }: { searchParams: SearchParams })
                     key={e.id}
                     className={cn(
                       "rounded-md border-l-2 px-2 py-1",
-                      e.kind === "google" ? "border-emerald-400 bg-emerald-400/10" : "border-primary bg-primary/10",
+                      e.source ? calendarStyles[e.source.color].bar : "border-primary bg-primary/10",
                     )}
                   >
                     {e.startTime && <span className="text-muted-foreground">{e.startTime} </span>}

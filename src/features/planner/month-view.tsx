@@ -1,11 +1,13 @@
 import { addMonths, formatDate, monthGridDays, WEEKDAYS_SHORT } from "@/lib/dates";
 import { getToday } from "@/lib/today";
 import { cn } from "@/lib/utils";
+import { getSelectedCalendars } from "@/lib/google/calendar";
+import { calendarStyles } from "@/lib/google/calendar-colors";
 import { getTasksInRange } from "./data";
 import { getCalendarEvents } from "./events";
 import { EventsNote } from "./events-note";
 import { getBaseDate, type SearchParams } from "./search-params";
-import type { EventKind } from "@/types/planner";
+import type { CalendarEvent, EventKind } from "@/types/planner";
 import { itemsForDate } from "./day-items";
 import { DateNav } from "./date-nav";
 
@@ -17,6 +19,9 @@ const kindColor: Record<EventKind, string> = {
   google: "bg-emerald-400",
 };
 
+/** Color del punto: los eventos de Google usan el de su calendario. */
+const eventColor = (e: CalendarEvent) => (e.source ? calendarStyles[e.source.color].dot : kindColor[e.kind]);
+
 const PATH = "/planificador/mes";
 
 /** Vista Mes: cuadrícula de 6 semanas. En móvil muestra puntos; en escritorio, títulos. Navegable con ?fecha=. */
@@ -26,9 +31,10 @@ export async function MonthView({ searchParams }: { searchParams: SearchParams }
   const days = monthGridDays(base);
   const month = base.slice(0, 7);
   const isCurrentMonth = month === today.slice(0, 7);
-  const [tasks, events] = await Promise.all([
+  const [tasks, events, calendars] = await Promise.all([
     getTasksInRange(days[0], days[days.length - 1]),
     getCalendarEvents(days[0], days[days.length - 1]),
+    getSelectedCalendars(),
   ]);
 
   return (
@@ -50,7 +56,7 @@ export async function MonthView({ searchParams }: { searchParams: SearchParams }
             const { events: dayEvents, tasks: dayTasks } = itemsForDate(day, tasks, events);
             const inMonth = day.startsWith(month);
             const isToday = day === today;
-            const labels = [...dayEvents.map((e) => ({ id: e.id, title: e.title, color: kindColor[e.kind] })), ...dayTasks.map((t) => ({ id: t.id, title: t.title, color: "bg-white/40" }))];
+            const labels = [...dayEvents.map((e) => ({ id: e.id, title: e.title, color: eventColor(e) })), ...dayTasks.map((t) => ({ id: t.id, title: t.title, color: "bg-white/40" }))];
             return (
               <div key={day} className={cn("min-h-16 border-b border-r border-white/5 p-1.5 md:min-h-24", !inMonth && "opacity-35")}>
                 <span className={cn("grid size-6 place-items-center rounded-full text-xs", isToday && "bg-primary font-semibold text-primary-foreground")}>
@@ -82,7 +88,9 @@ export async function MonthView({ searchParams }: { searchParams: SearchParams }
         <Legend color="bg-amber-400" label="Entrega" />
         <Legend color="bg-sky-400" label="Clase" />
         <Legend color="bg-primary" label="Personal" />
-        <Legend color="bg-emerald-400" label="Google" />
+        {calendars.map((c) => (
+          <Legend key={c.id} color={calendarStyles[c.color].dot} label={c.name} />
+        ))}
         <Legend color="bg-white/40" label="Tarea" />
       </div>
       <EventsNote />

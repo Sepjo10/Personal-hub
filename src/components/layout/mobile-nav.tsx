@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Ellipsis, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useCurrentPath } from "./use-current-path";
 import { isActive, mainNav, settingsNav, type NavItem } from "@/lib/navigation";
 import { LogoutButton } from "./logout-button";
 import { useTaskDialog } from "@/features/planner/task-dialog";
@@ -16,7 +16,7 @@ const moreItems = [...mainNav.slice(3), settingsNav];
 
 /** Barra de navegación inferior para móvil (oculta desde "md"). */
 export function MobileNav() {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const [moreOpen, setMoreOpen] = useState(false);
   const { openCreate } = useTaskDialog();
   const moreActive = moreItems.some((i) => isActive(pathname, i.href));

@@ -26,6 +26,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#14121c",
   colorScheme: "dark",
+  // Ancho del móvil y escala inicial 1: la app arranca encajada en la pantalla.
+  // Se puede ampliar con los dedos, pero no alejar por debajo de ese tamaño.
+  width: "device-width",
+  initialScale: 1,
+  minimumScale: 1,
+  // Ocupa también la zona del notch / barra de gestos; los márgenes seguros se
+  // respetan con env(safe-area-inset-*) en el layout y en la barra inferior.
+  viewportFit: "cover",
 };
 
 // Layout raíz: solo define <html>, <body>, fuentes y estilos globales.

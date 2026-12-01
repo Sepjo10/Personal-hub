@@ -110,7 +110,7 @@ export function IncomeExpenseChart({ data }: { data: MonthSummary[] }) {
           <Row color={SERIES.income} label="Ingresos" value={data[active].income} />
           <Row color={SERIES.expenses} label="Gastos" value={data[active].expenses} />
           <p className="mt-1 border-t border-border pt-1 text-muted-foreground">
-            Saldo: <span className="text-foreground">{formatCurrency(data[active].income - data[active].expenses)}</span>
+            Balance del mes: <span className="text-foreground">{formatCurrency(data[active].income - data[active].expenses)}</span>
           </p>
         </Tooltip>
       )}
@@ -119,10 +119,10 @@ export function IncomeExpenseChart({ data }: { data: MonthSummary[] }) {
   );
 }
 
-/** Línea: saldo (ingresos − gastos) de cada mes. */
+/** Línea: saldo acumulado al final de cada mes (lo que había en el banco). */
 export function BalanceChart({ data }: { data: MonthSummary[] }) {
   const [active, setActive] = useState<number | null>(null);
-  const values = data.map((d) => d.income - d.expenses);
+  const values = data.map((d) => d.endBalance);
   const max = niceCeil(Math.max(...values, 0));
   const lowest = Math.min(...values);
   const min = lowest < 0 ? -niceCeil(-lowest) : 0; // si algún mes hay saldo negativo, el eje baja de 0
@@ -134,7 +134,7 @@ export function BalanceChart({ data }: { data: MonthSummary[] }) {
 
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Saldo mensual">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Evolución del saldo">
         <YAxis ticks={ticks} y={y} />
         {active !== null && (
           <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={PAD.top + plotH} stroke="currentColor" strokeOpacity={0.2} />
@@ -164,7 +164,7 @@ export function BalanceChart({ data }: { data: MonthSummary[] }) {
         <Tooltip leftPct={(x(active) / W) * 100}>
           <p className="font-medium capitalize">{monthLabel(data[active].month)}</p>
           <p className="text-muted-foreground">
-            Saldo: <span className="text-foreground">{formatCurrency(values[active])}</span>
+            Saldo al final del mes: <span className="text-foreground">{formatCurrency(values[active])}</span>
           </p>
         </Tooltip>
       )}

@@ -57,8 +57,8 @@ function EventRow({ event }: { event: CalendarEvent }) {
         <span className="truncate">{event.title}</span>
         {event.source && <span className={cn("text-xs font-normal", style?.text)}>{event.source.name}</span>}
       </p>
-      <p className="flex items-center gap-1 text-xs text-muted-foreground">
-        {event.endTime && <span>hasta las {event.endTime}</span>}
+      <p className="flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
+        {event.endTime && <span className="whitespace-nowrap">hasta las {event.endTime}</span>}
         {event.location && (
           <>
             <MapPin className="ml-1 size-3" />

@@ -27,7 +27,7 @@ export function MobileNav() {
       {moreOpen && (
         <div className="fixed inset-0 z-40 md:hidden" onClick={() => setMoreOpen(false)}>
           <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
-          <div className="glass absolute inset-x-3 bottom-20 rounded-2xl p-2 animate-in fade-in slide-in-from-bottom-4">
+          <div className="glass absolute inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] rounded-2xl p-2 animate-in fade-in slide-in-from-bottom-4">
             {moreItems.map((item) => (
               <MoreLink key={item.href} item={item} active={isActive(pathname, item.href)} />
             ))}
@@ -38,7 +38,7 @@ export function MobileNav() {
         </div>
       )}
 
-      <nav className="glass fixed inset-x-3 bottom-3 z-50 flex items-center justify-around rounded-2xl px-2 py-1.5 md:hidden">
+      <nav className="glass fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 flex items-center justify-around rounded-2xl px-2 py-1.5 md:hidden">
         <BarLink item={primaryItems[0]} active={isActive(pathname, primaryItems[0].href)} />
         <BarLink item={primaryItems[1]} active={isActive(pathname, primaryItems[1].href)} />
 

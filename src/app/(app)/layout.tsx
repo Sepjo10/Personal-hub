@@ -15,7 +15,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <AppSidebar />
       {/* En escritorio dejamos 16rem (md:pl-64) a la izquierda para el menú fijo */}
       <div className="md:pl-64">
-        <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-28 md:px-8 md:pt-10 md:pb-12">
+        <main className="mx-auto w-full max-w-6xl px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-8 md:pt-10 md:pb-12">
           {children}
         </main>
       </div>

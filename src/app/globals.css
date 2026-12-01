@@ -133,6 +133,12 @@
   html {
     @apply font-sans;
   }
+  /* Los hijos de una rejilla pueden encogerse por debajo del ancho de su texto.
+     Sin esto, un título largo con "truncate" ensancha la columna y en el móvil la
+     página se sale por la derecha (y el navegador la muestra alejada o desplazable). */
+  .grid > * {
+    min-width: 0;
+  }
   body {
     @apply bg-background text-foreground;
     /* Dos halos violetas muy suaves para dar profundidad al fondo */

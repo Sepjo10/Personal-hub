@@ -1,8 +1,9 @@
-import { CircleCheck, Circle, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Panel } from "@/components/common/panel";
 import { cn } from "@/lib/utils";
 import { calendarStyles } from "@/lib/google/calendar-colors";
 import type { CalendarEvent, Task } from "@/types/planner";
+import { AgendaTaskRow } from "./agenda-task-row";
 
 // Un elemento de la agenda puede ser un evento o una tarea con hora.
 type AgendaItem =
@@ -40,7 +41,7 @@ export function AgendaCard({
               <span className="w-12 shrink-0 pt-0.5 text-sm leading-tight tabular-nums text-muted-foreground">
                 {item.time || <span className="text-xs">Todo el día</span>}
               </span>
-              {item.type === "event" ? <EventRow event={item.event} /> : <TaskRow task={item.task} />}
+              {item.type === "event" ? <EventRow event={item.event} /> : <AgendaTaskRow task={item.task} />}
             </li>
           ))}
         </ul>
@@ -66,18 +67,6 @@ function EventRow({ event }: { event: CalendarEvent }) {
           </>
         )}
       </p>
-    </div>
-  );
-}
-
-function TaskRow({ task }: { task: Task }) {
-  const done = task.status === "completed";
-  const Icon = done ? CircleCheck : Circle;
-  return (
-    <div className="flex min-w-0 flex-1 items-center gap-2 pl-3.5">
-      <Icon className={cn("size-4 shrink-0", done ? "text-primary" : "text-muted-foreground")} />
-      <p className={cn("truncate", done && "text-muted-foreground line-through")}>{task.title}</p>
-      <span className="ml-auto text-xs text-muted-foreground">Tarea</span>
     </div>
   );
 }

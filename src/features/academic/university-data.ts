@@ -15,7 +15,7 @@ type SubjectRow = {
   active: boolean;
 };
 type SessionRow = { id: string; subject_id: string; weekday: number; start_time: string; end_time: string; room: string | null };
-type DateRow = { id: string; subject_id: string | null; title: string; kind: "exam" | "deadline"; date: string; time: string | null; done: boolean; topics: number[] };
+type DateRow = { id: string; subject_id: string | null; title: string; kind: "exam" | "deadline"; date: string; time: string | null; done: boolean; topics: number[]; reminders: number[] | null };
 
 export const toSubject = (r: SubjectRow): Subject => ({
   id: r.id,
@@ -48,11 +48,12 @@ export const toAcademicDate = (r: DateRow): AcademicDate => ({
   time: r.time?.slice(0, 5) ?? undefined,
   done: r.done,
   topics: r.topics ?? [],
+  reminders: r.reminders ?? [],
 });
 
 export const SUBJECT_COLUMNS = "id, name, code, professor, topics, class_topic, my_topic, period_start, period_end, active";
 export const SESSION_COLUMNS = "id, subject_id, weekday, start_time, end_time, room";
-export const DATE_COLUMNS = "id, subject_id, title, kind, date, time, done, topics";
+export const DATE_COLUMNS = "id, subject_id, title, kind, date, time, done, topics, reminders";
 
 /**
  * Asignaturas (con sus temas) y fechas académicas, en paralelo.

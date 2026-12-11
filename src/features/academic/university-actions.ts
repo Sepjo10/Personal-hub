@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import { isValidISODate } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
+import { parseReminders } from "@/lib/reminders";
 
 export type AcademicActionResult = { ok: boolean; error?: string };
 
@@ -108,6 +109,7 @@ export async function saveAcademicDate(id: string | null, fd: FormData): Promise
   const date = str(fd, "date");
   const time = str(fd, "time");
   const topics = [...new Set(fd.getAll("topics").map(Number))].sort((a, b) => a - b);
+  const reminders = parseReminders(fd);
 
   if (subjectId && !UUID_RE.test(subjectId)) return fail("Asignatura no válida.");
   if (!title) return fail("El título es obligatorio.");
@@ -116,12 +118,13 @@ export async function saveAcademicDate(id: string | null, fd: FormData): Promise
   if (!isValidISODate(date)) return fail("Indica una fecha válida.");
   if (time && !TIME_RE.test(time)) return fail("Hora no válida (HH:MM).");
   if (topics.some((n) => !Number.isInteger(n) || n < 1 || n > MAX_TOPICS)) return fail("Temas no válidos.");
+  if (!reminders) return fail("Recordatorios no válidos (máximo 5).");
 
   // Sin asignatura no hay temas que vincular.
   return write(
     "academic_dates",
     id,
-    { subject_id: subjectId || null, title, kind, date, time: time || null, topics: subjectId ? topics : [] },
+    { subject_id: subjectId || null, title, kind, date, time: time || null, topics: subjectId ? topics : [], reminders },
     "Fecha",
   );
 }

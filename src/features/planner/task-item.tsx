@@ -1,7 +1,7 @@
 "use client";
 
 import { useOptimistic, useTransition } from "react";
-import { Circle, CircleCheck, Clock } from "lucide-react";
+import { Bell, Circle, CircleCheck, Clock } from "lucide-react";
 import { Pill } from "@/components/common/pill";
 import { cn } from "@/lib/utils";
 import type { Task } from "@/types/planner";
@@ -48,6 +48,7 @@ export function TaskItem({ task }: { task: Task }) {
                 {task.time}
               </span>
             )}
+            {task.reminders.length > 0 && !done && <Bell className="size-3" aria-label="Con recordatorio" />}
           </p>
         </div>
         {!done && <Pill className={priorityStyles[task.priority].badge}>{priorityStyles[task.priority].label}</Pill>}

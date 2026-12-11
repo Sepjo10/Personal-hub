@@ -9,6 +9,7 @@ import { Modal, fieldClass, labelClass } from "@/components/common/modal";
 import { Pill } from "@/components/common/pill";
 import { ProgressBar } from "@/components/common/progress-bar";
 import { TimeField } from "@/components/common/time-field";
+import { ReminderPicker } from "@/components/common/reminder-picker";
 import { daysBetween, formatDate, relativeDayLabel } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { AcademicDate, Subject } from "@/types/academic";
@@ -465,6 +466,7 @@ function DateForm({ date, subjects, today, onDone }: { date?: AcademicDate; subj
           </fieldset>
         )}
       </div>
+      <ReminderPicker defaultValue={date?.reminders} />
       <ErrorText result={result} />
       <FormActions pending={pending} onCancel={onDone} onDone={onDone} onDelete={date ? () => deleteAcademicDate(date.id) : undefined} />
     </form>

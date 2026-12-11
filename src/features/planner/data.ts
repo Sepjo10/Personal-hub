@@ -19,9 +19,10 @@ type TaskRow = {
   category: string;
   priority: Priority;
   status: TaskStatus;
+  reminders: number[] | null;
 };
 
-const COLUMNS = "id, title, description, due_date, due_time, category, priority, status";
+const COLUMNS = "id, title, description, due_date, due_time, category, priority, status, reminders";
 
 function toTask(row: TaskRow): Task {
   return {
@@ -33,6 +34,7 @@ function toTask(row: TaskRow): Task {
     category: row.category,
     priority: row.priority,
     status: row.status,
+    reminders: row.reminders ?? [],
   };
 }
 

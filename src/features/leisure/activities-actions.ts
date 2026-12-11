@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 export type ActivityActionResult = { ok: boolean; error?: string };
 
 const UUID_RE = /^[0-9a-f-]{36}$/i;
-const TYPES = ["flight", "trip", "cinema", "concert", "medical", "event"];
+const TYPES = ["flight", "trip", "cinema", "concert", "medical", "event", "sport"];
 
 /** "Ana, Luis\nMarta" -> ["Ana", "Luis", "Marta"] */
 const splitList = (value: FormDataEntryValue | null) =>

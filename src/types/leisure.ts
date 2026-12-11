@@ -14,7 +14,7 @@ export type Book = {
   notes?: string;
 };
 
-export type ActivityType = "flight" | "trip" | "cinema" | "concert" | "medical" | "event";
+export type ActivityType = "flight" | "trip" | "cinema" | "concert" | "medical" | "event" | "sport";
 
 export type Activity = {
   id: string;

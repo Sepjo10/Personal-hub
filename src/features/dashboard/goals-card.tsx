@@ -26,7 +26,8 @@ export function GoalsCard({ goals }: { goals: DailyGoal[] }) {
   const [error, setError] = useState<string>();
 
   function change(goal: DailyGoal, delta: number) {
-    const value = Math.max(0, Math.round((goal.current + delta) * 100) / 100);
+    // Entre 0 y la meta: no tiene sentido llevar 6/2 h
+    const value = Math.min(goal.target, Math.max(0, Math.round((goal.current + delta) * 100) / 100));
     if (value === goal.current) return;
     startTransition(async () => {
       setOptimistic({ id: goal.id, value });
@@ -70,7 +71,7 @@ export function GoalsCard({ goals }: { goals: DailyGoal[] }) {
                     <span className="min-w-16 text-center tabular-nums text-muted-foreground">
                       {fmt(goal.current)}/{fmt(goal.target)} {goal.unit}
                     </span>
-                    <StepButton label={`Sumar a ${goal.label}`} onClick={() => change(goal, goal.step)}>
+                    <StepButton label={`Sumar a ${goal.label}`} onClick={() => change(goal, goal.step)} disabled={goal.current >= goal.target}>
                       <Plus className="size-3.5" />
                     </StepButton>
                   </div>

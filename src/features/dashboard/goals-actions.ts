@@ -74,6 +74,11 @@ export async function setGoalProgress(goalId: string, value: number): Promise<Go
   if (!Number.isFinite(value) || value < 0 || value > MAX) return { ok: false, error: "Valor no válido." };
 
   const supabase = await createClient();
+  // El progreso no puede superar la meta del objetivo
+  const { data: goal } = await supabase.from("daily_goals").select("target").eq("id", goalId).maybeSingle();
+  if (!goal) return { ok: false, error: "Objetivo no válido." };
+  if (value > Number(goal.target)) return { ok: false, error: "No puedes superar la meta del objetivo." };
+
   const { error } = await supabase
     .from("goal_logs")
     .upsert({ goal_id: goalId, log_date: todayISO(new Date()), value: round2(value) }, { onConflict: "goal_id,log_date" });

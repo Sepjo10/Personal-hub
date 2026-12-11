@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { parseReminders } from "@/lib/reminders";
 
 /**
  * Server Actions de tareas: se ejecutan en el servidor aunque se llamen desde
@@ -27,6 +28,7 @@ type TaskValues = {
   due_time: string | null;
   category: string;
   priority: (typeof PRIORITIES)[number];
+  reminders: number[];
 };
 
 function parseTask(formData: FormData): { ok: true; values: TaskValues } | { ok: false; error: string } {
@@ -36,6 +38,7 @@ function parseTask(formData: FormData): { ok: true; values: TaskValues } | { ok:
   const time = String(formData.get("time") ?? "");
   const category = String(formData.get("category") ?? "").trim() || "General";
   const priority = String(formData.get("priority") ?? "medium");
+  const reminders = parseReminders(formData);
 
   if (!title) return { ok: false, error: "El título es obligatorio." };
   if (title.length > 200) return { ok: false, error: "El título no puede superar 200 caracteres." };
@@ -44,6 +47,7 @@ function parseTask(formData: FormData): { ok: true; values: TaskValues } | { ok:
   if (time && !TIME_RE.test(time)) return { ok: false, error: "La hora no es válida." };
   if (category.length > 50) return { ok: false, error: "La categoría es demasiado larga." };
   if (!PRIORITIES.includes(priority as TaskValues["priority"])) return { ok: false, error: "Prioridad no válida." };
+  if (!reminders) return { ok: false, error: "Recordatorios no válidos (máximo 5)." };
 
   return {
     ok: true,
@@ -54,6 +58,7 @@ function parseTask(formData: FormData): { ok: true; values: TaskValues } | { ok:
       due_time: time || null,
       category,
       priority: priority as TaskValues["priority"],
+      reminders,
     },
   };
 }

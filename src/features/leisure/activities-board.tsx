@@ -4,6 +4,7 @@ import { useActionState, useState, useTransition } from "react";
 import {
   CalendarDays,
   Clapperboard,
+  Dumbbell,
   ExternalLink,
   Luggage,
   MapPin,
@@ -31,6 +32,7 @@ const typeInfo: Record<ActivityType, { label: string; icon: LucideIcon }> = {
   cinema: { label: "Cine", icon: Clapperboard },
   concert: { label: "Concierto", icon: Music },
   medical: { label: "Cita médica", icon: Stethoscope },
+  sport: { label: "Deporte", icon: Dumbbell },
 };
 
 type Editing = { mode: "new" } | { mode: "edit"; activity: Activity } | null;

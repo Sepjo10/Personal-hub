@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/common/date-picker";
 import { TimeField } from "@/components/common/time-field";
+import { ReminderPicker } from "@/components/common/reminder-picker";
 import { todayISO } from "@/lib/dates";
 import type { Task } from "@/types/planner";
 import { createTask, deleteTask, updateTask, type TaskActionResult } from "./actions";
@@ -140,6 +141,8 @@ function TaskForm({ state, onDone }: { state: NonNullable<DialogState>; onDone: 
           </select>
         </div>
       </div>
+
+      <ReminderPicker defaultValue={task?.reminders} />
 
       {!result.ok && result.error && (
         <p role="alert" className="text-sm text-destructive">{result.error}</p>

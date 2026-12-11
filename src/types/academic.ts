@@ -29,6 +29,7 @@ export type AcademicDate = {
   time?: string;
   done: boolean;
   topics: number[]; // números de tema (1 = primero) que entran
+  reminders: number[]; // minutos de antelación de cada aviso
 };
 
 export type ApplicationStatus = "pending" | "sent" | "interview" | "accepted" | "rejected";

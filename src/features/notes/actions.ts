@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { parseChecklist, serializeChecklist } from "./checklist";
 
 /** Mismo patrón que las tareas: sesión -> validación -> Supabase -> revalidar. */
 
@@ -61,6 +62,26 @@ export async function deleteNote(id: string): Promise<NoteActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.from("notes").delete().eq("id", id);
   if (error) return { ok: false, error: "No se pudo eliminar la nota." };
+
+  revalidatePath("/notas");
+  return { ok: true };
+}
+
+/** Marca o desmarca un elemento de una nota tipo lista, directamente desde la tarjeta. */
+export async function toggleNoteItem(id: string, index: number, done: boolean): Promise<NoteActionResult> {
+  await getCurrentUser();
+  if (!UUID_RE.test(id) || !Number.isInteger(index) || index < 0) return { ok: false, error: "Elemento no válido." };
+
+  const supabase = await createClient();
+  const { data, error: readError } = await supabase.from("notes").select("content").eq("id", id).maybeSingle();
+  if (readError || !data) return { ok: false, error: "Nota no encontrada." };
+
+  const items = parseChecklist(data.content as string);
+  if (!items || index >= items.length) return { ok: false, error: "Elemento no válido." };
+  items[index] = { ...items[index], done };
+
+  const { error } = await supabase.from("notes").update({ content: serializeChecklist(items) }).eq("id", id);
+  if (error) return { ok: false, error: "No se pudo actualizar la lista." };
 
   revalidatePath("/notas");
   return { ok: true };

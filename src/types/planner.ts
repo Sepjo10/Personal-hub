@@ -18,6 +18,7 @@ export type Task = {
   category: string;
   priority: Priority;
   status: TaskStatus;
+  reminders: number[]; // minutos de antelación de cada aviso
 };
 
 /** "google": evento importado de Google Calendar (solo lectura). */
